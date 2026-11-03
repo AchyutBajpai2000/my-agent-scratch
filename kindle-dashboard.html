@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Auto-refresh every 15 minutes (900 seconds). Change the number to taste. -->
+<meta http-equiv="refresh" content="900">
+<title>My Goals</title>
+<style>
+  /* E-ink friendly: pure black on white, big type, no color reliance */
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: #ffffff; color: #000000;
+    font-family: Helvetica, Arial, sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  body { padding: 28px 34px; }
+
+  .topbar { border-bottom: 3px solid #000; padding-bottom: 14px; margin-bottom: 26px; }
+  .title { font-size: 40px; font-weight: bold; letter-spacing: 1px; }
+  .date  { font-size: 20px; margin-top: 6px; color: #333; }
+
+  .section-label {
+    font-size: 15px; letter-spacing: 3px; text-transform: uppercase;
+    color: #444; margin: 30px 0 12px;
+  }
+
+  /* ---- Goals with progress bars ---- */
+  .goal { margin-bottom: 22px; }
+  .goal-head { font-size: 23px; font-weight: bold; margin-bottom: 7px; }
+  .goal-sub  { font-size: 16px; color: #333; }
+  .bar {
+    margin-top: 9px; height: 26px; border: 2px solid #000;
+    background:
+      repeating-linear-gradient(45deg,#ddd 0,#ddd 4px,#fff 4px,#fff 8px);
+  }
+  .bar-fill { height: 100%; background: #000; }
+  .bar-pct { font-size: 15px; color: #000; margin-top: 4px; }
+
+  /* ---- Habit / checkbox list ---- */
+  .habits { font-size: 22px; line-height: 1.9; }
+  .box {
+    display: inline-block; width: 22px; height: 22px;
+    border: 2px solid #000; margin-right: 12px; vertical-align: middle;
+    text-align: center; line-height: 20px; font-weight: bold;
+  }
+  .done { background: #000; color: #fff; }
+
+  /* ---- Focus / quote ---- */
+  .focus {
+    border: 3px solid #000; padding: 18px 22px; margin-top: 10px;
+    font-size: 22px; line-height: 1.45;
+  }
+  .focus strong { display: block; font-size: 15px; letter-spacing: 2px;
+    text-transform: uppercase; color: #444; margin-bottom: 8px; }
+
+  .cols { width: 100%; }
+  .cols td { vertical-align: top; width: 50%; }
+  .cols td:first-child { padding-right: 26px; }
+
+  .footer { margin-top: 34px; border-top: 2px solid #000;
+    padding-top: 10px; font-size: 13px; color: #555; }
+</style>
+</head>
+<body>
+
+  <!-- ============================================================= -->
+  <!--  EDIT EVERYTHING BELOW. Save the file, Kindle refreshes itself. -->
+  <!-- ============================================================= -->
+
+  <div class="topbar">
+    <div class="title">Achyut's Goals</div>
+    <div class="date" id="date">November 2026</div>
+  </div>
+
+  <table class="cols"><tr><td>
+
+    <div class="section-label">Progress</div>
+
+    <!-- To change a bar, edit the width:NN% and the number in .bar-pct -->
+    <div class="goal">
+      <div class="goal-head">Read 24 books</div>
+      <div class="goal-sub">14 of 24 done</div>
+      <div class="bar"><div class="bar-fill" style="width:58%"></div></div>
+      <div class="bar-pct">58%</div>
+    </div>
+
+    <div class="goal">
+      <div class="goal-head">Ship side project</div>
+      <div class="goal-sub">MVP in testing</div>
+      <div class="bar"><div class="bar-fill" style="width:75%"></div></div>
+      <div class="bar-pct">75%</div>
+    </div>
+
+    <div class="goal">
+      <div class="goal-head">Run 500 km this year</div>
+      <div class="goal-sub">410 km logged</div>
+      <div class="bar"><div class="bar-fill" style="width:82%"></div></div>
+      <div class="bar-pct">82%</div>
+    </div>
+
+  </td><td>
+
+    <div class="section-label">Today's Habits</div>
+    <!-- Put an X between the tags to check a box: <span class="box done">X</span> -->
+    <div class="habits">
+      <div><span class="box done">X</span> Wake 6:30</div>
+      <div><span class="box done">X</span> Exercise</div>
+      <div><span class="box">&nbsp;</span> Read 30 min</div>
+      <div><span class="box">&nbsp;</span> No phone after 10pm</div>
+      <div><span class="box done">X</span> Journal</div>
+    </div>
+
+    <div class="section-label">This Week's Focus</div>
+    <div class="focus">
+      <strong>One Thing</strong>
+      Finish the auth flow and get three friends testing it.
+    </div>
+
+  </td></tr></table>
+
+  <div class="footer" id="footer">Last updated by hand &mdash; edit kindle-dashboard.html</div>
+
+  <script>
+    // Optional niceties. If the Kindle browser ignores JS, the static
+    // text above still shows, so nothing breaks.
+    try {
+      var d = new Date();
+      var opts = { weekday:'long', year:'numeric', month:'long', day:'numeric' };
+      document.getElementById('date').innerHTML = d.toLocaleDateString(undefined, opts);
+      document.getElementById('footer').innerHTML =
+        'Refreshed ' + d.toLocaleTimeString() + ' &mdash; edit kindle-dashboard.html';
+    } catch (e) {}
+  </script>
+
+</body>
+</html>
