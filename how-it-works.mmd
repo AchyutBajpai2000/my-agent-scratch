@@ -1,0 +1,25 @@
+flowchart TD
+    subgraph HOME["🏠 Your home Wi-Fi"]
+        MAC["💻 Your Mac<br/>runs: python3 -m http.server<br/>(hands out the dashboard file)"]
+        KINDLE["📖 Kindle<br/>browser opens http://your-ip:8000<br/>✨ shows your goals, refreshes itself"]
+        MAC -- "serves kindle-dashboard.html" --> KINDLE
+    end
+
+    EDIT["✏️ You edit the file<br/>(change goals, tick habits)"] --> MAC
+
+    subgraph CLOUD["☁️ The GitHub side (optional)"]
+        COMMIT["✅ Commit saved<br/>in this session"]
+        PUSH["🚧 Push to GitHub"]
+        COMMIT -- "needs access reconnected" --> PUSH
+    end
+
+    MAC -. "same file, backed up to the cloud" .-> COMMIT
+
+    PUSH -. "🔒 blocked right now<br/>(403 — reconnect GitHub)" .-> GH["🐙 GitHub repo"]
+
+    style KINDLE fill:#000,color:#fff
+    style MAC fill:#eee,color:#000
+    style EDIT fill:#fff,color:#000
+    style COMMIT fill:#e8ffe8,color:#000
+    style PUSH fill:#fff3cd,color:#000
+    style GH fill:#f0f0f0,color:#000
