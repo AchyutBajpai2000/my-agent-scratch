@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bloom — endo care companion</title>
+<meta name="description" content="A daily care companion for people living with endometriosis: track sleep, water, diet, grounding, pelvic floor relief and meds, and open always-on meeting rooms with the people who support you.">
+<meta name="theme-color" content="#1d1420">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#today" aria-label="Bloom home">
+      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M16 4c3 4 3 8 0 12-3-4-3-8 0-12Zm0 12c4-3 8-3 12 0-4 3-8 3-12 0Zm0 0c-4 3-8 3-12 0 4-3 8-3 12 0Zm0 0c3 4 3 8 0 12-3-4-3-8 0-12Z" fill="#f5c400"/><circle cx="16" cy="16" r="3" fill="#e8594a"/></svg>
+      <span>Bloom</span>
+    </a>
+    <nav class="tabs" aria-label="Main">
+      <a href="#today" data-view="today">Today</a>
+      <a href="#calendar" data-view="calendar">Calendar</a>
+      <a href="#rooms" data-view="rooms">Rooms</a>
+      <a href="#setup" data-view="setup">Setup</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- TODAY -->
+  <section id="v-today" class="view" hidden>
+    <div class="day-head">
+      <button class="icon-btn" id="prevDay" aria-label="Previous day">‹</button>
+      <div>
+        <h1 id="dayTitle">Today</h1>
+        <p class="muted" id="daySub"></p>
+      </div>
+      <button class="icon-btn" id="nextDay" aria-label="Next day">›</button>
+    </div>
+    <div class="ring-row" id="ringRow"></div>
+    <div class="grid" id="dayCards"></div>
+  </section>
+
+  <!-- CALENDAR -->
+  <section id="v-calendar" class="view" hidden>
+    <div class="day-head">
+      <button class="icon-btn" id="prevMonth" aria-label="Previous month">‹</button>
+      <div><h1 id="monthTitle"></h1><p class="muted">Tap a day to see or edit it.</p></div>
+      <button class="icon-btn" id="nextMonth" aria-label="Next month">›</button>
+    </div>
+    <div class="legend" id="legend"></div>
+    <div class="cal" id="cal"></div>
+    <div class="card" id="monthStats"></div>
+  </section>
+
+  <!-- ROOMS -->
+  <section id="v-rooms" class="view" hidden>
+    <div class="section-head">
+      <div>
+        <h1>Your rooms</h1>
+        <p class="muted">Always-open spaces for the people who hold you up. One tap opens the call and invites everyone in the room.</p>
+      </div>
+      <button class="btn primary" id="newRoom">New room</button>
+    </div>
+    <div class="grid" id="roomList"></div>
+  </section>
+
+  <!-- SETUP -->
+  <section id="v-setup" class="view" hidden>
+    <h1>Setup</h1>
+    <div class="grid">
+      <div class="card">
+        <h2>Daily goals</h2>
+        <label class="field">Sleep goal (hours)<input type="number" id="sleepGoal" min="4" max="12" step="0.5"></label>
+        <label class="field">Water goal (glasses)<input type="number" id="waterGoal" min="1" max="20"></label>
+        <label class="field">Your name (used in invites)<input type="text" id="myName" placeholder="e.g. Priya"></label>
+      </div>
+      <div class="card">
+        <h2>Medications</h2>
+        <p class="muted small">These show up as a checklist every day.</p>
+        <ul class="list" id="medList"></ul>
+        <form id="medForm" class="row-form">
+          <input id="medName" placeholder="Name, e.g. Dienogest" required>
+          <input id="medDose" placeholder="Dose, e.g. 2 mg">
+          <input id="medTime" type="time" aria-label="Time">
+          <button class="btn">Add</button>
+        </form>
+      </div>
+      <div class="card">
+        <h2>Your data</h2>
+        <p class="muted small">Everything stays on this device. Export a backup or bring one back.</p>
+        <div class="btn-row">
+          <button class="btn" id="exportBtn">Export backup</button>
+          <label class="btn">Import backup<input type="file" id="importFile" accept="application/json" hidden></label>
+        </div>
+        <p class="muted small">This app is a self-care log, not medical advice. Check new exercises or med changes with your doctor or pelvic health physio.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Room editor -->
+<dialog id="roomDlg">
+  <form id="roomForm" method="dialog">
+    <h2 id="roomDlgTitle">New room</h2>
+    <label class="field">Room name<input id="roomName" required placeholder="e.g. Family, Best friends, Mum"></label>
+    <fieldset>
+      <legend>People in this room</legend>
+      <div id="memberRows"></div>
+      <button type="button" class="btn ghost" id="addMember">+ Add person</button>
+    </fieldset>
+    <label class="field">Meeting link (optional)
+      <input id="roomLink" type="url" placeholder="Paste a Google Meet / Zoom link, or leave blank for a free Jitsi room">
+    </label>
+    <div class="btn-row end">
+      <button type="button" class="btn ghost" id="cancelRoom">Cancel</button>
+      <button class="btn primary" id="saveRoom">Save room</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Meeting open sheet -->
+<dialog id="meetDlg">
+  <div>
+    <h2 id="meetTitle">Room is open</h2>
+    <p class="muted" id="meetSub"></p>
+    <div class="linkbox"><code id="meetLink"></code><button class="btn" id="copyLink">Copy</button></div>
+    <h3>Invite everyone</h3>
+    <div class="btn-row" id="inviteBtns"></div>
+    <p class="muted small" id="inviteNote"></p>
+    <div class="btn-row end"><button class="btn primary" id="closeMeet">Done</button></div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
